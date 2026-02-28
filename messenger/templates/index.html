@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messenger</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="app">
+        <div id="auth" class="container">
+            <h2>Добро пожаловать</h2>
+            <input type="text" id="username" placeholder="Имя пользователя">
+            <input type="password" id="password" placeholder="Пароль">
+            <button onclick="login()">Войти</button>
+            <button onclick="register()">Регистрация</button>
+            <div id="auth-error" class="error"></div>
+        </div>
+
+        <div id="chat" class="hidden">
+            <div class="sidebar">
+                <div class="user-info">
+                    <div style="display: flex; align-items: center;">
+                        <img src="" class="user-avatar hidden" id="user-avatar" alt="avatar">
+                        <span id="current-user"></span>
+                    </div>
+                    <div>
+                        <button onclick="logout()">Выйти</button>
+                        <button class="settings-btn" onclick="uploadAvatar()">📷</button>
+                    </div>
+                </div>
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('chats', this)">Чаты</button>
+                    <button class="tab" onclick="showTab('groups', this)">Группы</button>
+                </div>
+                <div id="chats-list" class="list"></div>
+                <div id="groups-list" class="list hidden"></div>
+                <div class="create-group hidden">
+                    <input type="text" id="new-group-name" placeholder="Название группы">
+                    <button onclick="createGroup()">Создать</button>
+                </div>
+            </div>
+            <div class="main">
+                <div class="chat-header" id="chat-header">Выберите чат или группу</div>
+                <div class="messages" id="messages"></div>
+                <div class="message-input hidden">
+                    <input type="text" id="message-text" placeholder="Введите сообщение...">
+                    <input type="file" id="file-input" style="display: none;">
+                    <button onclick="document.getElementById('file-input').click()">📎</button>
+                    <button onclick="sendMessage()">Отправить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
